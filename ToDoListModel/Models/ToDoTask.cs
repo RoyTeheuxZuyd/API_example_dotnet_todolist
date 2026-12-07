@@ -138,6 +138,18 @@ namespace ToDoListModel.Models
             return dal.UpdateToDoTask(this);
         }
 
+        public void UpdateTask(string description, string? assignedName)
+        {
+            if (DateTimeFinished != null)
+            {
+                throw new Exception("afgeronde taak kan niet aangepast worden");
+            }
+
+            Description = description;
+            AssignedName = assignedName;
+            this.Update();
+        }
+
         /// <summary>
         /// Delete this task from the datalayer
         /// </summary>

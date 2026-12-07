@@ -10,6 +10,7 @@ namespace ToDoAPI.Controllers
     public class ToDoController : ControllerBase
     {
         // GET: api/<ToDoController>
+        //get all todo in a big list
         [HttpGet]
         public ActionResult<List<ToDoTask>> Get()
         {
@@ -17,6 +18,7 @@ namespace ToDoAPI.Controllers
         }
 
         // GET api/<ToDoController>/5
+        //get specific todo by id
         [HttpGet("{id}")]
         public ActionResult<ToDoTask> Get(int id)
         {
@@ -31,6 +33,7 @@ namespace ToDoAPI.Controllers
         }
 
         // POST api/<ToDoController>
+        //create a new todo
         [HttpPost]
         public ActionResult<ToDoTask> Post([FromBody] string description)
         {
@@ -41,15 +44,37 @@ namespace ToDoAPI.Controllers
         }
 
         // PUT api/<ToDoController>/5
+        //we update description and name and use an existing id for this
         [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
+        public IActionResult Put(int id, [FromBody] ToDoTask updatedTask)
         {
+            ToDoTask? task = ToDoTask.Read(id);
+
+            if (task == null)
+            {
+                return NotFound();
+            }
+
+            task.UpdateTask(updatedTask.Description, updatedTask.AssignedName);
+
+            return NoContent();
         }
 
         // DELETE api/<ToDoController>/5
+        //it is similar to a specific get but then we delete after
         [HttpDelete("{id}")]
-        public void Delete(int id)
+        public IActionResult Delete(int id)
         {
+            ToDoTask? task = ToDoTask.Read(id);
+
+            if (task == null)
+            {
+                return NotFound();
+            }
+
+            task.Delete();
+
+            return NoContent();
         }
     }
 }
