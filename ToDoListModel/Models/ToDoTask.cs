@@ -138,15 +138,15 @@ namespace ToDoListModel.Models
             return dal.UpdateToDoTask(this);
         }
 
-        public void UpdateTask(string description, string? assignedName)
+        public void UpdateTask(string description)
         {
             if (DateTimeFinished != null)
             {
-                throw new Exception("afgeronde taak kan niet aangepast worden");
+                throw new Exception("Een afgeronde taak kan niet aangepast worden!");
             }
 
             Description = description;
-            AssignedName = assignedName;
+
             this.Update();
         }
 

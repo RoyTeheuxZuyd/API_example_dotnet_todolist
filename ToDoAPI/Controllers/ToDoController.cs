@@ -44,9 +44,9 @@ namespace ToDoAPI.Controllers
         }
 
         // PUT api/<ToDoController>/5
-        //we update description and name and use an existing id for this
+        //we update description of a todo task
         [HttpPut("{id}")]
-        public IActionResult Put(int id, [FromBody] ToDoTask updatedTask)
+        public IActionResult Put(int id, [FromBody] string description)
         {
             ToDoTask? task = ToDoTask.Read(id);
 
@@ -55,7 +55,46 @@ namespace ToDoAPI.Controllers
                 return NotFound();
             }
 
-            task.UpdateTask(updatedTask.Description, updatedTask.AssignedName);
+            task.UpdateTask(description);
+
+            return NoContent();
+        }
+
+        // PUT: api/ToDo/5/finish
+        //we update that a task is finished off
+        [HttpPut("{id}/finish")]
+        public IActionResult FinishTask(int id)
+        {
+            ToDoTask? task = ToDoTask.Read(id);
+
+            if (task == null)
+            {
+                return NotFound();
+            }
+
+            task.FinishTask();
+
+            return NoContent();
+        }
+
+        // PUT: api/ToDo/5/assign
+        //we update todo task and add person to it
+        [HttpPut("{id}/assign")]
+        public IActionResult AssignPerson(int id, [FromBody] string name)
+        {
+            ToDoTask? task = ToDoTask.Read(id);
+
+            if (task == null)
+            {
+                return NotFound();
+            }
+
+            bool result = task.AssignPerson(name);
+
+            if (!result)
+            {
+                return BadRequest("Een afgeronde taak kan niet toegewezen worden.");
+            }
 
             return NoContent();
         }
